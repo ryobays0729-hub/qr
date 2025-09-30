@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>QRコード読み取り</title>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <style>
+    body { text-align: center; font-family: sans-serif; padding: 20px; }
+    #reader { width: 320px; margin: auto; }
+    #result { margin-top: 20px; font-size: 18px; font-weight: bold; color: green; }
+  </style>
+</head>
+<body>
+  <h2>📷 QRコード読み取り</h2>
+  <div id="reader"></div>
+  <div id="result">QRコードをカメラにかざしてください</div>
+
+  <script>
+    function onScanSuccess(decodedText, decodedResult) {
+      document.getElementById('result').innerText = "読み取り成功: " + decodedText;
+      // 読み取った内容がURLなら自動で移動
+      if (decodedText.startsWith("http")) {
+        window.location.href = decodedText;
+      } else {
+        alert("QRコードの内容: " + decodedText);
+      }
+    }
+
+    function onScanFailure(error) {
+      // 読み取り失敗時の処理（特に何もしない）
+    }
+
+    let html5QrcodeScanner = new Html5QrcodeScanner(
+      "reader", { fps: 10, qrbox: 250 });
+    html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+  </script>
+</body>
+</html>
